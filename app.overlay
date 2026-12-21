@@ -1,0 +1,23 @@
+#include <zephyr/dt-bindings/pinctrl/esp32s3-pinctrl.h>
+
+/ {
+    aliases {
+        pressure-sensor = &bmp581;
+    };
+};
+
+&i2c0_default {
+    group1 {
+        pinmux = <I2C0_SDA_GPIO8>,
+                 <I2C0_SCL_GPIO9>;
+    };
+};
+
+&i2c0 {
+    status = "okay";
+
+    bmp581: bmp581@47 {
+        compatible = "bosch,bmp581";
+        reg = <0x47>;
+    };
+};
